@@ -31,14 +31,14 @@ undefined undefined
 ```es6
 // module.js
 export var   radius = 5;
-export const pi = Math.PI;
-export let   diameter = pi * radius * 2; 
+export const PI = Math.PI;
+export let   diameter = PI * radius * 2; 
 ```
 
 ```es6
 // main.js
-import {pi, radius, diameter} from './module';
-console.log(pi);
+import {PI, radius, diameter} from './module';
+console.log(PI);
 console.log(radius);
 console.log(diameter);
 ```
