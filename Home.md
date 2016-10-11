@@ -239,8 +239,9 @@ o3.print("Object3");
 
 Output:
 ```
-Hello1
-Hello2 
+Object1
+Object2 
+Object3 
 ```
 
 ### Export list
