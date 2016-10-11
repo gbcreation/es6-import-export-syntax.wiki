@@ -102,9 +102,9 @@ Output:
 
 ```es6
 // module.js
-export var object1 = {};
-export let object2 = {a:1, b:2};
-export let object3 = Object.assign( {c:3}, object2 );
+export var   object1 = {};
+export let   object2 = {a:1, b:2};
+export const object3 = Object.assign( {c:3}, object2 );
 ```
 
 ```es6
