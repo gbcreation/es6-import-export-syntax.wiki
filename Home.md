@@ -243,41 +243,60 @@ Hello1
 Hello2 
 ```
 
-### Grouping exports
+### Export list
 
-Several items can be exported using a single export statement:
+Curly braces can be used with the `export` statement to list the items to export:
 
 ```es6
-// module.js
-var aNumber = 5;
-let aString = "The perimeter of the circle is";
+// circle.js
 const PI = Math.PI;
 
-function echo(msg) {
-    console.log(msg);
+function perimeter(radius) {
+    return radius * PI * 2;
 }
 
-class Circle {
-    constructor(radius) {
-        this.radius = radius;
-    }
-    getPerimeter() {
-        return this.radius * PI * 2;
-    }
+function area(radius) {
+    return Math.pow(radius, 2) * PI;
 }
 
-// Export all but PI
-export {aNumber, aString, echo, Circle};
+// Export all module items
+export {PI, perimeter, area};
 ```
+
+Several export lists can be used:
 
 ```es6
-// main.js
-import {aNumber, aString, echo, Circle} from './module';
-const circle = new Circle(aNumber);
-echo( aString + " " + circle.getPerimeter() );
+// circle.js
+const PI = Math.PI;
+
+function perimeter(radius) {
+    return radius * PI * 2;
+}
+
+function area(radius) {
+    return Math.pow(radius, 2) * PI;
+}
+
+// Export constants
+export {PI};
+// Export functions
+export {perimeter, area};
 ```
 
-Output:
-```
-The perimeter of the circle is 31.41592653589793
+Only some items can be exported:
+
+```es6
+// circle.js
+const PI = Math.PI;
+
+function perimeter(radius) {
+    return radius * PI * 2;
+}
+
+function area(radius) {
+    return Math.pow(radius, 2) * PI;
+}
+
+// Export functions only
+export {perimeter, area};
 ```
