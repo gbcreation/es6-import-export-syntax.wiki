@@ -6,7 +6,7 @@
 
 Variables declared using `var`, `let` and `const` can be exported by prepending their declarations with the `export` keyword.
 
-#### Export uninitialized variable declarations
+#### Exporting uninitialized variable declarations
 
 ```es6
 // module.js
@@ -26,7 +26,7 @@ Output:
 undefined undefined
 ```
 
-#### Export numeric variable declarations
+#### Exporting numeric variable declarations
 
 ```es6
 // module.js
@@ -50,7 +50,7 @@ Output:
 31.41592653589793
 ```
 
-#### Export string variable declarations
+#### Exporting string variable declarations
 
 ```es6
 // module.js
@@ -74,7 +74,7 @@ Hello World!
 Hello World!
 ```
 
-#### Export array variable declarations
+#### Exporting array variable declarations
 
 ```es6
 // module.js
@@ -98,7 +98,7 @@ Output:
 [ 1, 2, 3, 4, 5 ]
 ```
 
-#### Export object variable declarations
+#### Exporting object variable declarations
 
 ```es6
 // module.js
@@ -126,7 +126,7 @@ Output:
 
 Function declarations (with a name) and function expressions can be exported.
 
-#### Export function declarations
+#### Exporting function declarations
 
 ```es6
 // module.js
@@ -148,7 +148,7 @@ Output:
 Hello World! 
 ```
 
-#### Export function expressions
+#### Exporting function expressions
 
 ```es6
 // module.js
@@ -177,7 +177,7 @@ Hello3
 
 Class declarations (with a name) and class expressions can be exported.
 
-#### Export class declarations
+#### Exporting class declarations
 
 ```es6
 // module.js
@@ -204,7 +204,7 @@ Output:
 Hello World! 
 ```
 
-#### Export class expressions
+#### Exporting class expressions
 
 ```es6
 // module.js
@@ -244,9 +244,9 @@ Object2
 Object3 
 ```
 
-### Export list
+### Export lists
 
-Curly braces can be used with the `export` statement to list the items to export:
+Instead of marking each item to export with the `export` keyword, it is possible to export all of them in one go by listing their identifier name between curly braces: `export { IdentifierName1, IdentifierName2, ... };`
 
 ```es6
 // circle.js
@@ -298,6 +298,159 @@ function area(radius) {
     return Math.pow(radius, 2) * PI;
 }
 
-// Export functions only
+// Export functions only, not PI
 export {perimeter, area};
 ```
+
+### Renaming exports
+
+Module items can be exported under different names using the following syntax: `export { IdentifierName as IdentifierName }`
+
+Example:
+
+```es6
+// circle.js
+const PI = Math.PI;
+
+function perimeter(radius) {
+    return radius * PI * 2;
+}
+
+function area(radius) {
+    return Math.pow(radius, 2) * PI;
+}
+
+export {PI as CONST_PI};
+export {perimeter as computeCirclePerimeter};
+export {area as computeCircleArea};
+```
+
+```es6
+// main.js
+import {CONST_PI, computeCirclePerimeter, computeCircleArea} from './circle';
+console.log(CONST_PI);
+console.log(computeCirclePerimeter(5));
+console.log(computeCircleArea(5));
+```
+
+Output:
+```
+3.141592653589793
+31.41592653589793
+78.53981633974483
+```
+
+Only some of them can be renamed:
+
+```es6
+// circle.js
+const PI = Math.PI;
+
+function perimeter(radius) {
+    return radius * PI * 2;
+}
+
+function area(radius) {
+    return Math.pow(radius, 2) * PI;
+}
+
+export {PI};
+export {perimeter as computeCirclePerimeter};
+export {area};
+```
+
+```es6
+// main.js
+import {PI, computeCirclePerimeter, area} from './circle';
+console.log(PI);
+console.log(computeCirclePerimeter(5));
+console.log(area(5));
+```
+
+Output:
+```
+3.141592653589793
+31.41592653589793
+78.53981633974483
+```
+
+Renamed exports can also be grouped into export lists:
+
+```es6
+// circle.js
+const PI = Math.PI;
+
+function perimeter(radius) {
+    return radius * PI * 2;
+}
+
+function area(radius) {
+    return Math.pow(radius, 2) * PI;
+}
+
+export {PI as CONST_PI, perimeter as computeCirclePerimeter, area as computeCircleArea};
+```
+
+```es6
+// main.js
+import {CONST_PI, computeCirclePerimeter, computeCircleArea} from './circle';
+console.log(CONST_PI);
+console.log(computeCirclePerimeter(5));
+console.log(computeCircleArea(5));
+```
+
+Output:
+```
+3.141592653589793
+31.41592653589793
+78.53981633974483
+```
+
+In export lists, only some items can be renamed:
+
+```es6
+// circle.js
+const PI = Math.PI;
+
+function perimeter(radius) {
+    return radius * PI * 2;
+}
+
+function area(radius) {
+    return Math.pow(radius, 2) * PI;
+}
+
+export {PI, perimeter as computeCirclePerimeter, area};
+```
+
+```es6
+// main.js
+import {PI, computeCirclePerimeter, area} from './circle';
+console.log(PI);
+console.log(computeCirclePerimeter(5));
+console.log(area(5));
+```
+
+Output:
+```
+3.141592653589793
+31.41592653589793
+78.53981633974483
+```
+
+### Default exports
+
+A module can export a "_default_" value which is considered as the "_main_" exported value. There can be one and only one default export per module.
+
+#### Syntaxes for exporting default values
+
+The syntax to export a default value is: `export default IdentifierName;`
+
+Example:
+
+```es6
+// module.js
+const PI = Math.PI;
+export default PI;
+```
+
